@@ -28,12 +28,12 @@ simplify-code [--scope <scope>] [--report]
 
 Use `--scope` or a clearly implied scope ("simplify the authentication code").
 Otherwise prefer the uncommitted changes (`git diff HEAD` plus the untracked
-files from `git status`), then the branch's changes against
+files from `git status`). With none, use the branch's changes against
 `git merge-base origin/<default-branch> HEAD`; on the default branch or a
-detached HEAD, or if neither gives a meaningful target, ask. Never silently
-simplify the whole repository. Scope targets the changes, not the reading:
-inspect callers, dependencies, tests, and history outside it when they prove a
-change is safe.
+detached HEAD, which have no branch changes, or when neither gives a meaningful
+target, ask. Never silently simplify the whole repository. Scope targets the
+changes, not the reading: inspect callers, dependencies, tests, and history
+outside it when they prove a change is safe.
 
 ## What counts
 
@@ -90,10 +90,10 @@ rules, the high-confidence threshold, the working-tree-only rule, and the
 handoff template. The sub-agents share the working tree, so run them one after
 another unless their file sets are disjoint. Each records its edits as a patch
 against the files as it found them. A single small area may be simplified
-directly, without a sub-agent; the validation below stays independent. Start
-each sub-agent with an explicit model and effort level that fits its task:
-highest for implementation, fixes, and validation, lower for simple read-only
-research. Each implementer hands off:
+directly, without a sub-agent, still recording its edits as a patch; the
+validation below stays independent. Start each sub-agent with an explicit model
+and effort level that fits its task: highest for implementation, fixes, and
+validation, lower for simple read-only research. Each implementer hands off:
 
 ```text
 Area:
@@ -113,7 +113,8 @@ relying on the implementer's account. The validator is read-only: it runs
 non-mutating variants only (no `--fix`, no formatters, no installs), compares
 `git status` before and after, and reports anything that changed. When
 sub-agents cannot be started, validate inline and report that the validation
-was not independent.
+was not independent. The summary's `failed` is for a validation that could not
+run or still fails after the revert.
 
 Attribute each finding to an area through the handoffs' `Files changed`. A
 concrete regression, or another finding such as a removed why-comment or a
@@ -151,7 +152,8 @@ unique descriptive name.
 Simplifications applied: 3 (2 areas)
 Left unchanged:
 - <candidate> — <reason>
-Validation: passed | passed; <n> area(s) reverted | not independent
+Validation: passed | passed; <n> area(s) reverted | failed: <reason>
+            (add "; not independent" when validated inline)
 Changed files: <paths>
 ```
 
