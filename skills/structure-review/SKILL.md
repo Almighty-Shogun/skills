@@ -120,13 +120,13 @@ recommendation should preserve it.
 ## Report
 
 Write `STRUCTURE_REVIEW.md` at the repository root
-(`git rev-parse --show-toplevel`), whatever the scope. It is a working note,
-committed only when the user asks. If one exists, update it only when it is
-clearly the same review: keep still-valid findings, drop resolved ones, and
-preserve unrelated content. Otherwise keep it and write
-`STRUCTURE_REVIEW-<scope-slug>.md` at the same root, such as
-`STRUCTURE_REVIEW-packages-api.md`. A review that finds nothing evidence-backed
-is a short report saying so; never manufacture findings.
+(`git rev-parse --show-toplevel`; without Git, the directory the review started
+in), whatever the scope. It is a working note, committed only when the user
+asks. If one exists, update it only when it is clearly the same review: keep
+still-valid findings, drop resolved ones, and preserve unrelated content.
+Otherwise keep it and write `STRUCTURE_REVIEW-<scope-slug>.md` at the same
+root, such as `STRUCTURE_REVIEW-packages-api.md`. A review that finds nothing
+evidence-backed is a short report saying so; never manufacture findings.
 
 ```md
 Scope: <scope, or whole repository>
