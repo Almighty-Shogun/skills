@@ -69,11 +69,14 @@ Give each credible, independent candidate its own verification sub-agent.
 Brief it with the candidate, the scope, the verification standard below, the
 outcomes, the Handoff template, and the temporary-change and no-fix rules. Run
 in parallel, at most four at once, only agents that change no repository file;
-run the others one after another. Start each with an explicit model and effort
-level that fits its task: highest for verification, lower for simple read-only
-research. When sub-agents cannot be started, verify inline, settle every
-verdict before writing any fix options, and say in the summary that
-verification was not independent.
+run the others one after another. Predict this from the candidate: a proof that
+needs only reading code or commands that write outside the repository counts;
+one that needs a temporary test, fixture, or instrumentation in the repository,
+or a build or test run that writes there, runs alone. When unsure, run it
+alone. Start each with an explicit model and effort level that fits its task:
+highest for verification, lower for simple read-only research. When sub-agents
+cannot be started, verify inline, settle every verdict before writing any fix
+options, and say in the summary that verification was not independent.
 
 The agent establishes three things: that the behavior happens, that it violates
 a cited expectation, and that nobody intended it.
@@ -220,8 +223,10 @@ recommendation as guaranteed safe.
 Resolve the target repository first. `<origin-slug>` is the `owner/name` of
 `origin`. Run
 `gh repo view <origin-slug> --json isFork,parent,hasIssuesEnabled`: when
-`origin` is a fork, `<slug>` is the parent's `owner/name`; else it is
-`<origin-slug>`. Pass `--repo <slug>` to every `gh issue` and `gh label` call.
+`origin` is a fork, `<slug>` is the parent's `owner/name`, and
+`gh repo view <slug> --json hasIssuesEnabled` gives its issue setting; else it
+is `<origin-slug>`. Pass `--repo <slug>` to every `gh issue` and `gh label`
+call.
 When `gh` is not authenticated, or issues cannot be read or created in
 `<slug>`, stop and report why.
 
