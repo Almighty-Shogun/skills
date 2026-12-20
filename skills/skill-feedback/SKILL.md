@@ -94,10 +94,12 @@ to any skill, and at most one line in the reply naming the logged skill.
 
 With `--review`:
 
-1. Read the Inbox table and group the rows by skill, a renamed skill under its
-   new name, and `-` rows by the sequence they describe. Count Reviewed rows
-   marked `dropped: one-off` toward their group. Repeated signals outweigh
-   single ones. List rows that cannot be parsed and leave them in place.
+1. Read the Inbox table, keep only the rows of the skills named after
+   `--review` when any are named, and group them by skill, a renamed skill
+   under its new name, and `-` rows by the sequence they describe. Count
+   Reviewed rows marked `dropped: one-off` toward their group. Repeated signals
+   outweigh single ones. List rows that cannot be parsed and leave them in
+   place.
 2. Resolve the skills' source repository from the user's instructions; when
    they name none, ask for it before reading (an unattended run reads the
    installed copy and says so). For each group, read the skill in its source
@@ -133,7 +135,7 @@ Skill Feedback Review
 2. - — new skill <name> — <what it covers>
 3. review-pr — drop — <reason>
 4. fix-pr — unclear — <why it is too vague to act on>
-<closing question, such as the source repository, when one is open>
+<approval question: all, some by number, or none>
 ```
 
 or `Inbox empty. Nothing to review.` After approval, report the changed files
