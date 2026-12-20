@@ -22,11 +22,12 @@ appropriate, switch to an existing local base branch and fast-forward it, and
 delete the local head branch with `git branch -d`. Never edit code, fix review
 or CI findings, post replies (`respond-pr` owns them) or a findings comment
 (`review-pr --comment`), create commits, rebase, reset, stash, amend,
-force-push, squash or rebase-merge unless the user chooses it in step 7, close
-without merging, or create releases, tags, or version commits. Blockers that
-need code changes go to `respond-pr`, `fix-pr`, or `delegate-task`, then back
-through `review-pr`. If the environment blocks a Git or GitHub mutation, report
-it rather than working around it.
+force-push (step 10's lease-guarded branch deletion is the one exception),
+squash or rebase-merge unless the user chooses it in step 7, close without
+merging, or create releases, tags, or version commits. Blockers that need code
+changes go to `respond-pr`, `fix-pr`, or `delegate-task`, then back through
+`review-pr`. If the environment blocks a Git or GitHub mutation, report it
+rather than working around it.
 
 ## Invocation
 
@@ -90,7 +91,8 @@ Do not switch branches yet. Run `git status --short`, `git branch
 the last makes `<headRefOid>` local even for a fork pull request, whose commits
 no `origin` branch carries. If `git -C <dir> rev-parse FETCH_HEAD` is not
 `<headRefOid>`, the head moved since step 1: read the pull request again and
-repeat the fetch.
+repeat the fetch once; if `FETCH_HEAD` still differs, stop and report that the
+head keeps moving.
 
 A dirty tree does not block the remote merge, since the merge does not touch
 the local branch, but work out whether it blocks the post-merge switch: any
@@ -260,9 +262,11 @@ gh pr merge <number> --repo <slug> --merge \
 `<headRefOid>` is the head SHA that was reviewed and re-checked in step 8, so
 GitHub rejects the merge if anything was pushed since. If it does, stop and
 show the new state; never drop `--match-head-commit` or retry automatically.
+When step 7 found a merge queue, this command adds the pull request to the
+queue instead of merging it; step 10 handles that state.
 
-Never use force options or `--delete-branch`, which also deletes the local
-branch and switches branches.
+Never pass force or bypass options such as `--admin` to `gh pr merge`, nor
+`--delete-branch`, which also deletes the local branch and switches branches.
 
 ## 10. Verify the merge and delete the remote branch
 
