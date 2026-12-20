@@ -4,9 +4,9 @@ description: >-
   Create focused commits from the current working tree: group changes by
   atomic intent, propose the plan unless an auto flag skips that confirmation,
   stage narrowly, validate each group before committing, and ask before
-  pushing. Uses feat, fix, improvement, chore, and docs types by default. Never
-  rewrites history or creates release commits, except a release-metadata commit
-  the release skill requests.
+  pushing. Uses feat, fix, improvement, chore, docs, and test types by default.
+  Never rewrites history or creates release commits, except a release-metadata
+  commit the release skill requests.
 argument-hint: "[--auto-commit] [--auto-push] [--auto-all] [--dir <dir>] [--message <msg>] [<path>...]"
 ---
 
@@ -125,6 +125,7 @@ an interactive one. If selective staging is not safe, ask.
 | `fix:` | broken or incorrect behavior, configuration, or workflow corrected |
 | `improvement:` | reworking behavior that already worked, with nothing added or fixed |
 | `docs:` | documentation only |
+| `test:` | adding or changing tests only |
 | `chore:` | maintenance, dependencies, lockfiles, formatting, internal cleanup, instructions, skills |
 
 `feat` and `fix` are the default pair. Prefer `fix` whenever something was
@@ -143,6 +144,7 @@ feat: add request validation
 fix: preserve null serialization
 improvement: resolve the audience check during token validation
 docs: document cache configuration
+test: cover duplicate request handling
 chore: update repository skills
 ```
 

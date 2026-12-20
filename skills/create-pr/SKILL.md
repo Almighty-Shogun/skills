@@ -2,13 +2,13 @@
 name: create-pr
 description: >-
   Open a GitHub pull request for the current repository on a new or existing
-  fix/, feat/, improvement/, chore/, or docs/ work branch. Infers the branch
-  name from the actual change, states the file scope, delegates staging and
-  commits to the commit skill, writes the title and body from repository
+  fix/, feat/, improvement/, chore/, docs/, or test/ work branch. Infers the
+  branch name from the actual change, states the file scope, delegates staging
+  and commits to the commit skill, writes the title and body from repository
   instructions, and runs gh pr create only after approval. Never merges,
   force-pushes, tags, or publishes. Use only when the user or repository
   instructions explicitly ask for it.
-argument-hint: "[fix/<slug> | feat/<slug> | improvement/<slug> | chore/<slug> | docs/<slug>]"
+argument-hint: "[fix/<slug> | feat/<slug> | improvement/<slug> | chore/<slug> | docs/<slug> | test/<slug>]"
 ---
 
 # Create PR
@@ -92,8 +92,8 @@ git -C <dir> diff --cached --stat
 The base is `<default-branch>`. Use the branch the user gave; else reuse the
 current branch when it already has an allowed prefix; else infer a concise,
 accurate name from the requested work and the changes. Allowed prefixes are
-`fix/`, `feat/`, `improvement/`, `chore/`, and `docs/`, unless an instruction
-file allows others.
+`fix/`, `feat/`, `improvement/`, `chore/`, `docs/`, and `test/`, unless an
+instruction file allows others.
 
 | Prefix | For |
 |---|---|
@@ -102,6 +102,7 @@ file allows others.
 | `improvement/` | reworking behavior that already worked, with nothing added and nothing fixed |
 | `chore/` | maintenance that changes neither what a consumer can do nor runtime behavior: removals, renames, dependency bumps, upkeep |
 | `docs/` | documentation-only work |
+| `test/` | changes to tests only |
 
 The prefix sets the title kind and is expensive to change after a push, so
 choose it deliberately. `fix/` and `feat/` are the default pair. Prefer `fix/`
@@ -205,10 +206,10 @@ Repository style and templates take precedence. Otherwise:
 
 - Title: `<Kind>: <short human summary>`, mapping `fix/` → `Bugfix`,
   `feat/` → `Feature`, `improvement/` → `Improvement`, `chore/` → `Chore`,
-  `docs/` → `Docs`. For a prefix an instruction file allows, take the kind from
-  that file, or ask. No Conventional Commit prefixes. If the full diff clearly
-  contradicts the branch prefix, flag the mismatch and ask; never rename a
-  pushed branch automatically.
+  `docs/` → `Docs`, `test/` → `Test`. For a prefix an instruction file allows,
+  take the kind from that file, or ask. No Conventional Commit prefixes. If the
+  full diff clearly contradicts the branch prefix, flag the mismatch and ask;
+  never rename a pushed branch automatically.
 - Body: two or three short paragraphs. The first starts with `This PR
   resolves`, `This PR adds`, `This PR updates`, or `This PR improves`. For a
   bugfix, the second describes the old behavior with `Before this, ...` and the
@@ -251,7 +252,7 @@ A repository's `AGENTS.md` or `CLAUDE.md` may override defaults under
 
 | Hint | Affects |
 |---|---|
-| Allowed branch prefixes beyond the five defaults | steps 2, 5 |
+| Allowed branch prefixes beyond the six defaults | steps 2, 5 |
 | Default base branch, when not the GitHub-reported default | steps 1-6 |
 | Repository-specific file grouping | step 3 |
 | PR title and body style, required sections, or templates | step 5 |
