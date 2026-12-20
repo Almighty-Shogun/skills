@@ -49,6 +49,9 @@ stage, and commit only within it, and leave everything outside it untouched. If
 the index holds staged changes outside it, stop and ask; never commit them in a
 scoped run. Without paths, the scope is the whole working tree.
 
+A caller may name hunks within the scope as the user's pre-existing work: leave
+them unstaged through step 3's patch staging, and ask when that is not safe.
+
 ## Conventions
 
 Read every `AGENTS.md` and `CLAUDE.md` in the repository first, skipping `.git`,

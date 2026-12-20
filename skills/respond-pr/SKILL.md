@@ -185,10 +185,11 @@ this...") waits until the change is pushed and the PR head contains it:
 
 1. Record `HEAD`, then offer the `commit` handoff with `--dir <dir>` and the
    changed files as its paths, naming any recorded pre-run hunks in them as the
-   user's, to leave out; it owns grouping, commits, and the push under its own
-   confirmations. When the harness cannot invoke one skill from another, read
-   `../commit/SKILL.md` and follow it inline; if neither works, stop and say
-   that `commit` is missing.
+   user's pre-existing work, which `commit` leaves unstaged (its Invocation);
+   it owns grouping, commits, and the push under its own confirmations. When
+   the harness cannot invoke one skill from another, read `../commit/SKILL.md`
+   and follow it inline; if neither works, stop and say that `commit` is
+   missing.
 2. Re-read `headRefOid` with `gh pr view`, run `git -C <dir> fetch origin` so
    later pushes by others are present, then check that the head contains the
    change: `git -C <dir> diff <headRefOid> -- <paths>` shows nothing beyond
