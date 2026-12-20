@@ -60,10 +60,10 @@ structure reviews and `.api-design/` at the repository root), or a trustworthy
 handoff already in the conversation, instead of repeating its analysis. Verify
 that the paths, symbols, and conclusions of findings are current, and check a
 design for conflict with the code, not for symbols it has yet to create. Name a
-stale or conflicting artifact and re-derive that part or
-raise an Open decision. In a `bughunt` report, an answered `Desired solution:`
-block is the chosen design; an unanswered one becomes an Open decision. A run
-without `--save` that supersedes a saved plan says so.
+stale or conflicting artifact and re-derive that part or raise an Open decision.
+In a `bughunt` report, an answered `Desired solution:` block is the chosen
+design; an unanswered one becomes an Open decision. A run without `--save` that
+supersedes a saved plan says so.
 
 ## Ambiguity
 
@@ -115,14 +115,15 @@ excerpts, investigation history, speculative refactors, or vague steps such as
 With `--save`, update an existing plan for the same topic rather than
 duplicating it, and never overwrite an unrelated one; persist the plan, not the
 investigation. A saved plan with Open decisions carries `Status: Draft` under
-its title. The plan is a working note, committed only when the user asks. That
-file and any `.research/<topic>.md` from `source-research` are the only lasting
-writes: leave source, tests, configuration, and Git state alone. Before
-reproducing a failure, record `git status --porcelain` and copy the files it
-lists to a scratch directory outside the repository. Prefer commands that do
-not rewrite tracked files (no snapshot updates, no formatters). Afterwards
-revert only the run's own hunks or restore those files from the copy; never use
-checkout, restore, stash, or reset on a file with pre-existing changes. The
-agent that creates temporary instrumentation or a harness removes it before
-handing off and reports anything left; remove only what this run created. The
-plan is for review or later execution, never implemented automatically.
+its title; a later `--save` that resolves them all removes that line. The plan
+is a working note, committed only when the user asks. That file and any
+`.research/<topic>.md` from `source-research` are the only lasting writes:
+leave source, tests, configuration, and Git state alone. Before reproducing a
+failure, record `git status --porcelain` and copy the files it lists to a
+scratch directory outside the repository. Prefer commands that do not rewrite
+tracked files (no snapshot updates, no formatters). Afterwards revert only the
+run's own hunks or restore those files from the copy; never use checkout,
+restore, stash, or reset on a file with pre-existing changes. The agent that
+creates temporary instrumentation or a harness removes it before handing off
+and reports anything left; remove only what this run created. The plan is for
+review or later execution, never implemented automatically.
