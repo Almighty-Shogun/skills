@@ -213,12 +213,11 @@ other merge or worktree failure, such as a missing `origin/<baseRefName>` or no
 merge base in a shallow clone, is a setup failure. With the merge staged,
 prepare `<worktree>` as the repository instructs, such as installing
 dependencies, since a fresh worktree has none and lacks local untracked config.
-A setup failure makes the build errored or skipped, not a blocking finding.
-Then run
-the repository's own checks in `<worktree>`, discovered from instruction files,
-`package.json` scripts, a `Makefile`, task files, or CI workflows; prefer the
-release-preparation verification surface, and record the commands that ran.
-Never hardcode one.
+A setup failure makes the build errored or skipped, not a blocking finding. Then
+run the repository's own checks in `<worktree>`, discovered from instruction
+files, `package.json` scripts, a `Makefile`, task files, or CI workflows; prefer
+the release-preparation verification surface, and record the commands that
+ran. Never hardcode one.
 
 Keep `<worktree>` until any step 6 execution that needs it has run, then remove
 it whether the build passed, failed, or errored, or the merge never started,
@@ -265,11 +264,13 @@ In rough order of value:
 
 Every finding is observed, not suspected. Trace it to a line and state the
 triggering input or condition; where the behavior can be executed, run a scratch
-file outside the repository, against `<worktree>` before its removal when it
-needs the PR's code, and delete the file afterwards. Watch how results are
-printed so a misleading representation is not reported as a bug. Phrase what
-you could not confirm as a question. A short list of real findings beats a long
-padded one, and a review that finds nothing says so plainly.
+file outside the repository and delete it afterwards. When it needs the PR's
+code, run it against `<worktree>` before its removal; with no `<worktree>`
+(step 5 skipped), never execute the PR's code, and rest the finding on the
+traced line. Watch how results are printed so a misleading representation is
+not reported as a bug. Phrase what you could not confirm as a question. A short
+list of real findings beats a long padded one, and a review that finds nothing
+says so plainly.
 
 ## 7. Classify and report
 
