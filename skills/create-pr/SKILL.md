@@ -61,7 +61,8 @@ gh repo view <repo-slug> --json nameWithOwner,defaultBranchRef
 
 Only when gh cannot answer, fall back to
 `git -C <dir> symbolic-ref --short refs/remotes/origin/HEAD` without its
-`origin/` prefix. Then set `<base>` once. When `origin` is not a fork, run
+`origin/` prefix; when that fails too, ask for the base branch. Then set
+`<base>` once. When `origin` is not a fork, run
 `git -C <dir> fetch origin "<default-branch>"`; `<base>` is
 `origin/<default-branch>`. For a fork, use an existing remote whose URL points
 at `<repo-slug>`: fetch `<default-branch>` from it, and `<base>` is
@@ -122,6 +123,8 @@ Once the branch is known, check for an open pull request with
 `state` is `OPEN`, report it and stop; updating it belongs to `respond-pr`,
 `fix-pr`, or `delegate-task` for the change, and to `commit` for its commits
 and push. A merged or closed one does not block.
+
+Then check whether `<branch>` exists locally and on `origin`:
 
 ```bash
 git -C <dir> rev-parse --verify "refs/heads/<branch>"
