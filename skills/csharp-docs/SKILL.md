@@ -188,12 +188,27 @@ validation rules declared on the type itself, is stated once in the type's
 
 ### Exceptions
 
-`<exception>` is required for every exception the member or an in-repository
-callee throws as part of its contract. Trace direct throws, callees, reflection
-or invocation wrappers, validation helpers, and parsing calls; do not infer
-exceptions from names. Leave out cancellation through the caller's token and
-runtime failures such as database or I/O errors. Put several conditions for one
-exception in a single tag.
+`<exception>` documents the exceptions fundamental to what the member does:
+those a caller is expected to handle. That covers invalid arguments the member
+checks, missing or malformed input it reports, and refusals it documents,
+whether it throws them itself or through a callee doing that work. Find them
+in the member body and its calls; never infer exceptions from names. Leave out
+exceptions that only pass through from framework internals or internal
+callees, and any exception a public entry point catches or wraps; that entry
+point documents what it throws instead. Leave out other runtime failures, such
+as database errors. One tag per exception type covers every condition the
+member reports with it.
+
+A member whose job is reading or writing a resource the caller names documents
+one `IOException` with a short generic condition (`The template could not be
+read.`), plus `UnauthorizedAccessException` (`The template could not be
+accessed.`) where access can be denied. Never document `FileNotFoundException`
+or `DirectoryNotFoundException`; both derive from `IOException`. A member that
+reaches I/O only through a callee, on no resource the caller names, leaves it
+out. The member's own path checks (`ArgumentException`) and refusals stay.
+
+A member that takes a `CancellationToken` documents `OperationCanceledException`
+with `The operation was canceled.`
 
 ### Voice
 
@@ -208,8 +223,10 @@ exception in a single tag.
   when...`.
 - Properties state the value with no `Gets`/`Sets` prefix; a boolean property
   starts `Indicates whether...`.
-- A boolean-returning method summary starts `Determines whether...`; its
-  `<returns>` is `<c>true</c> if...; otherwise, <c>false</c>.`, or `Whether...`
+- A predicate, a boolean-returning method that only tests, starts `Determines
+  whether...`; a method that acts, such as `Seek`, `Next`, `Add`, or `Open`,
+  states its action even when it returns a boolean. Both use the boolean
+  `<returns>`: `<c>true</c> if...; otherwise, <c>false</c>.`, or `Whether...`
   where the package uses that.
 - A `<summary>` has no imperative voice, no "This method..." opening, and no
   second sentence.
@@ -220,6 +237,11 @@ exception in a single tag.
 use one fixed phrase per receiver: `The service collection.` For a result-less
 `Task`, omit `<returns>` unless the package writes `A task that completes when
 the response has been written.` For `Task<T>`, describe the result.
+
+A count, length, or comparison result is still a noun phrase, never a
+conditional sentence: `The length of the byte order mark, or 0 when it is
+absent.`, or `A signed integer that indicates the relative order of
+<paramref name="x"/> and <paramref name="y"/>.`
 
 Do not restate a visible signature default. When a default changes behavior the
 caller cannot infer, say what it causes: `or <c>null</c> for one second`.
@@ -255,7 +277,8 @@ Keep existing ones, placed after `<remarks>` in that order.
 
 `<param>` tags follow signature order. Separate groups with a bare `///` line:
 `<typeparam>` and `<param>` form one group, `<author>` and `<since>` the last,
-and every other tag type its own.
+and every other tag type its own. Tags of one type stay together, with no blank
+`///` line between them, as the two `<exception>` tags below show.
 
 ```csharp
 /// <summary>
@@ -267,6 +290,13 @@ and every other tag type its own.
 /// <param name="cancellationToken">The cancellation token.</param>
 ///
 /// <returns>The issued tokens and their associated user.</returns>
+///
+/// <exception cref="AccountLockedException">
+/// The account is locked.
+/// </exception>
+/// <exception cref="OperationCanceledException">
+/// The operation was canceled.
+/// </exception>
 ///
 /// <remarks>
 /// This method saves changes but does not start its own transaction.
@@ -316,6 +346,11 @@ Signals: the sentence explains why something can never work, why a value never
 arrives, why a supported-looking input is refused, or reads as rationale for
 behavior a caller would report as broken.
 
+Describe a limit of the implementation as such, never as a property of the
+input or the format: `<c>null</c> when this reader cannot use the value as a
+key`, not `<c>null</c> when the value cannot key a table` when the format
+accepts the key. When the limit is itself a defect, handle it as below.
+
 Leave the block short and report the defect to the user. Silently documenting
 it is wrong, and so is silently dropping it. This overrides completeness: an
 exception or null return that escapes only through a defect gets no tag, and
@@ -334,6 +369,13 @@ its members. Report doc codes the project suppresses, such as `NoWarn` `1591`.
 Inspect the generated XML when cref resolution is in doubt. A clean build does
 not prove a sentence is true. When the build fails for reasons unrelated to
 docs, report it and say the compiler doc checks were not obtained.
+
+Before closing, check every new or edited block against the fixed phrases:
+`Initializes a new instance of...`, `Determines whether...`, `Indicates
+whether...`, `Attempts to...`, `Occurs when...`, `Thrown when...`, and the
+boolean `<returns>` `<c>true</c> if...; otherwise, <c>false</c>.` (or the
+package's `Whether...`), and that no blank `///` line separates tags of one
+type.
 
 Close an authoring run with files changed, build status, defects found, claims
 omitted as unverifiable, and sentences that belong on another type.
@@ -378,9 +420,9 @@ something anyone intended. A cref that resolves to the wrong member is
 `UNVERIFIABLE` and `UNCHECKED` are different and never merged.
 
 **Completeness.** `MISSING DOC` for a member that requires docs and has none;
-`MISSING TAG` for an absent applicable tag, including escaping exceptions,
-null/empty/failure returns, and parameters. List missing docs individually, not
-as a count.
+`MISSING TAG` for an absent applicable tag, including an exception the
+Exceptions rule requires, null/empty/failure returns, and parameters. List
+missing docs individually, not as a count.
 
 **Brevity.** `VERBOSE` for a block carrying what the house style keeps out: a
 multi-sentence summary, wiring or caller lists, another component's contract,
@@ -425,7 +467,7 @@ path/Thing.cs:60  FALSE
 path/Thing.cs:88  MISSING TAG
   Member:   Parse(string value)
   Missing:  <exception cref="FormatException">
-  Checked:  Parse calls Parser.Parse at Parser.cs:31, which can propagate FormatException.
+  Checked:  Parse rejects malformed input through Parser.Parse (Parser.cs:31), which throws FormatException.
 
 path/Thing.cs:112  VERBOSE
   Member:   AddAuth(IConfiguration configuration, bool registerExceptionHandler)
@@ -438,10 +480,10 @@ path/Thing.cs:140  UNCHECKED
   Needed:   The dispatcher's source is not in the repository.
 ```
 
-`STALE`, `UNINTENDED`, and `JUSTIFICATION` use the `FALSE` fields, without
-`Ruled out:` except for `STALE`; `UNVERIFIABLE` uses the `UNCHECKED` fields.
-`MISSING DOC` gives `Member:`; `SHAPE` and `BUILD` give `Member:` (or the
-compiler code) and `Issue:`.
+`STALE` uses the `FALSE` fields; `UNINTENDED` and `JUSTIFICATION` use them
+without `Ruled out:`. `UNVERIFIABLE` uses the `UNCHECKED` fields. `MISSING DOC`
+gives `Member:`; `SHAPE` and `BUILD` give `Member:` (or the compiler code) and
+`Issue:`.
 
 Close with files read, files skipped and why, counts per category, build
 status, defects found in code whose docs are silent about them, and whether the
