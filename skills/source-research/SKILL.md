@@ -5,8 +5,8 @@ description: >-
   isolated research sub-agent. Use when the user explicitly asks for external
   research or another skill routes a question here. Supports --quick and --deep
   modes, infers the mode when omitted, persists concise source-backed findings
-  to .research/<topic>.md, and never implements changes. Not for how the
-  current repository behaves (repository-research).
+  to .research/<topic>.md inside a repository, and never implements changes.
+  Not for how the current repository behaves (repository-research).
 argument-hint: "[--quick | --deep] <research question>"
 ---
 
@@ -53,7 +53,7 @@ Conclusion: <concise answer>
 Important findings: <decisive findings only>
 Contradictions: <meaningful conflicts only>
 Unresolved: <remaining uncertainty>
-Report: <path to the persisted Markdown>
+Report: <path to the persisted Markdown, or none: <reason>>
 ```
 
 ## Sources
@@ -86,13 +86,13 @@ unsupported one.
 
 ## Report
 
-Every run, quick or deep, persists to `.research/<topic>.md` under the
-repository root, such as `.research/aspnet-idempotency.md`; outside a
-repository, answer in chat only. The file is a working note, committed only
-when the user asks. If no source can be reached, say so and persist nothing. If
-research on the topic exists, update it: keep still-valid conclusions, replace
-contradicted claims, keep useful version history, and never overwrite
-unrelated research.
+Inside a repository, every run that reaches a source, quick or deep, persists
+to `.research/<topic>.md` under the repository root, such as
+`.research/aspnet-idempotency.md`; outside a repository, answer in chat only.
+The file is a working note, committed only when the user asks. If no source can
+be reached, say so and persist nothing. If research on the topic exists, update
+it: keep still-valid conclusions, replace contradicted claims, keep useful
+version history, and never overwrite unrelated research.
 
 Typical sections are Conclusion, Findings, Version / Compatibility,
 Unresolved, and Sources, omitting any that add nothing. Cite important factual
@@ -114,5 +114,5 @@ afterwards.
 
 ## Final summary
 
-The conclusion, the unresolved points, and the `.research/` path, without
-repeating the report.
+The conclusion, the unresolved points, and the `.research/` path when one was
+written, without repeating the report.

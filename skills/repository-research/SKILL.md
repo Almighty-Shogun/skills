@@ -17,7 +17,7 @@ investigate a known problem, or establish why something works the way it does.
 Without `--save` this skill persists nothing itself; with it, the findings are
 also written to `.repository-research/<descriptive-topic>.md` under the
 repository root, and the reply ends with that path. Work routed to
-`source-research` always writes its `.research/<topic>.md`.
+`source-research` writes its `.research/<topic>.md` when it persists one.
 
 Read every `AGENTS.md` and `CLAUDE.md` that applies and follow them; they
 override this skill's defaults, and when two conflict, ask which wins. Give each

@@ -29,7 +29,7 @@ or waives its open questions. Understanding current behavior is
 `repository-research`; external facts are `source-research`; discovering
 structural problems is `structure-review`. `api-design` and `structure-review`
 are only named to the user, never invoked from here; work routed to
-`source-research` always writes its `.research/<topic>.md`.
+`source-research` writes its `.research/<topic>.md` when it persists one.
 
 ## Investigation
 
