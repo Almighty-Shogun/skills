@@ -50,11 +50,13 @@ publishing workflow. Ask when they conflict materially.
 ## 1. Resolve one repository and release unit
 
 Derive `<dir>`, `<slug>`, `<default-branch>`, and `<release-branch>`; use
-`git -C <dir>` and `--repo <slug>` throughout. `<slug>` comes from `origin`;
-when it is a fork, ask whether to release there:
+`git -C <dir>` and `--repo <slug>` throughout. `<slug>` comes from `origin`:
+`<origin-slug>` is the `owner/name` parsed from
+`git -C <dir> remote get-url origin`; when it is a fork, ask whether to release
+there:
 
 ```bash
-gh repo view "$(git -C <dir> remote get-url origin)" --json nameWithOwner,isFork
+gh repo view <origin-slug> --json nameWithOwner,isFork
 ```
 
 `<release-branch>` is `<default-branch>` unless instructions name another.
@@ -116,16 +118,18 @@ tags while newer ones are `v`-prefixed) show the highest and ask.
 
 ## 3. The identifier must be new
 
+`<release-id>` must not be in `<remote-tags>`, and no release may exist:
+
 ```bash
-git -C <dir> rev-parse -q --verify "refs/tags/<release-id>"
 gh release view "<release-id>" --repo <slug>
 ```
 
 Check the other `v` spelling too, since `1.4.0` and `v1.4.0` are the same
-version. If a release exists, stop: updating its notes belongs to
-`release-notes --redo <release-id>`. If only the tag exists (pushed by hand),
-stop and report that this skill never releases an existing tag, so the user
-creates that release by hand or picks a new version.
+version. A tag that exists only locally is stale, not pushed by hand: report it
+and ask. If a release exists, stop: updating its notes belongs to
+`release-notes --redo <release-id>`. If only the tag exists in `<remote-tags>`
+(pushed by hand), stop and report that this skill never releases an existing
+tag, so the user creates that release by hand or picks a new version.
 
 ## 4. Target SHA
 
@@ -195,11 +199,11 @@ On approval, record `HEAD`, then run
 `commit --auto-all --dir <dir> --message "<metadata-message>"` with the
 metadata file paths as its paths, or follow `../commit/SKILL.md` inline as if
 invoked so when the harness cannot invoke skills; if neither works, stop with
-no release and say that `commit` is missing. This approval
-covers the commit and its push, so `--auto-all` skips the duplicate
-confirmations, but `commit` still inspects, stages narrowly, validates, and
-preserves unrelated work. The commit excludes `.release-notes/`, unrelated
-changes, and anything beyond the configured metadata.
+no release and say that `commit` is missing. This approval covers the commit
+and its push, so `--auto-all` skips the duplicate confirmations, but `commit`
+still inspects, stages narrowly, validates, and preserves unrelated work. The
+commit excludes `.release-notes/`, unrelated changes, and anything beyond the
+configured metadata.
 
 Afterwards, continue only when `HEAD` has moved and
 `git -C <dir> status --short -- <metadata paths>` is clean; otherwise
@@ -257,9 +261,8 @@ release and say that `release-notes` is missing:
 release-notes [<unit>] [<base>] --head <target-sha> --tag <release-id> [--prerelease]
 ```
 
-Resolve the base with its base rule (Range)
-for `<target-sha>`, the unit, and this prerelease state, so a later `--redo`
-yields the same range.
+Resolve the base with its base rule (Range) for `<target-sha>`, the unit, and
+this prerelease state, so a later `--redo` yields the same range.
 
 ## 10. Release notes
 

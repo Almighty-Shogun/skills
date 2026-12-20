@@ -31,7 +31,8 @@ the combination rather than ignore either.
 
 With two positionals, the first is `[project]` and the second `<base-ref>`. A
 lone positional that resolves as a ref (`git rev-parse --verify`) is
-`<base-ref>`; otherwise it is `[project]`.
+`<base-ref>`; otherwise it is `[project]`. A lone positional that resolves as a
+ref and also names a discovered project is ambiguous: ask.
 
 `[project]` picks one repository when the working directory holds several, or
 one independently versioned package in a monorepo, as in `release`; discover
@@ -58,11 +59,13 @@ non-emoji structure.
 ## Range
 
 Derive `<dir>`, `<slug>`, and `<default-branch>`; use `git -C <dir>` and
-`--repo <slug>` throughout. `<slug>` comes from `origin`; when it is a fork, ask
-whether to use it:
+`--repo <slug>` throughout. `<slug>` comes from `origin`: `<origin-slug>` is
+the `owner/name` parsed from `git -C <dir> remote get-url origin`; when it is a
+fork, ask whether to use it, but skip the question when the `release` skill
+passed `--head` and `--tag`, since it already asked:
 
 ```bash
-gh repo view "$(git -C <dir> remote get-url origin)" --json nameWithOwner,isFork
+gh repo view <origin-slug> --json nameWithOwner,isFork
 ```
 
 Run `git -C <dir> fetch origin --tags --prune`.
