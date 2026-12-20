@@ -156,8 +156,9 @@ counts).
 
 ## 5. Propose the plan
 
-Unless auto-commit applies, show the plan and ask for approval; revise it before
-staging when the user changes groups or messages.
+Unless auto-commit applies, show the plan in the reply as the text block below
+and ask for approval in plain text, never inside a question or choice dialog;
+revise it before staging when the user changes groups or messages.
 
 ```text
 Commit 1: fix: preserve null serialization

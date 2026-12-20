@@ -43,10 +43,10 @@ review-pr [<number> | <PR URL>] [--comment] [--no-build]
 Invocation is `/review-pr` in Claude Code and `$review-pr` in Codex. Read every
 `AGENTS.md` and `CLAUDE.md` that exists and follow all of them; when two
 conflict, ask which wins. Shell snippets show intent, so prefer the harness's
-own file and search tools. Ask confirmations through the harness's confirmation
-mechanism, and write any comment body to its scratchpad or temp directory,
-never into the working tree. Add no attribution or generated-by text to
-anything this skill writes.
+own file and search tools. Show what needs confirming as text in the reply and
+ask in plain text, never inside a question dialog, and write any comment body
+to its scratchpad or temp directory, never into the working tree. Add no
+attribution or generated-by text to anything this skill writes.
 
 `merge-pr` invokes this skill and gates on the step 7 report, so keep that
 format stable.

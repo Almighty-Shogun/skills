@@ -32,9 +32,9 @@ conflict, ask which wins. Also read any pull request template:
 `PULL_REQUEST_TEMPLATE/` folder in one of those, matching names
 case-insensitively. Its requirements override the default body, but skip
 boilerplate the repository does not require. Prefer the harness's own file and
-search tools over the shell snippets, ask confirmations through its
-confirmation mechanism, and write the body to its scratchpad or temp directory,
-never into the working tree.
+search tools over the shell snippets, show what needs confirming as text in the
+reply and ask in plain text, never inside a question dialog, and write the body
+to its scratchpad or temp directory, never into the working tree.
 
 Add no attribution trailers or generated-by footers unless an instruction file
 asks for them. If the harness cannot invoke one skill from another, read
