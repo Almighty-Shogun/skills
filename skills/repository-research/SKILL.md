@@ -59,10 +59,10 @@ behavior but does not prove one. Ignore mechanical churn.
 Reuse an artifact the user references or that clearly belongs to the question
 (`BUG_REPORT.md`, `.bughunt/`, `.api-design/`, `.research/`,
 `STRUCTURE_REVIEW.md` or `STRUCTURE_REVIEW-<scope-slug>.md`,
-`.repository-research/`; look for the structure reviews and `.api-design/` at
-the repository root) as evidence, not authority: confirm a repository artifact
-against the current code, and `.research/` against the dependency versions the
-repository uses.
+`.repository-research/`, `.plan-implementation/`, `SIMPLIFICATION_REPORT.md`;
+look for the structure reviews and `.api-design/` at the repository root) as
+evidence, not authority: confirm a repository artifact against the current
+code, and `.research/` against the dependency versions the repository uses.
 
 ## Output
 
