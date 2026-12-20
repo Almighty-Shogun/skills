@@ -78,11 +78,11 @@ simplification is `simplify-code`, and standalone validation is
 When the user asks to implement an artifact from one of those
 (`.plan-implementation/`, `BUG_REPORT.md`, `.bughunt/`, `STRUCTURE_REVIEW.md`
 or `STRUCTURE_REVIEW-<scope-slug>.md`, `.api-design/`, `.research/`,
-`.repository-research/`), treat it as input and do not repeat its analysis. A
-fresh read-only agent (the research agent, when research runs) confirms it
-still applies to the current code. On drift, ask in interactive mode; in
-autonomous mode, re-research minor drift and stop on material drift. A saved
-plan lets research be skipped.
+`.repository-research/`, `SIMPLIFICATION_REPORT.md`), treat it as input and do
+not repeat its analysis. A fresh read-only agent (the research agent, when
+research runs) confirms it still applies to the current code. On drift, ask in
+interactive mode; in autonomous mode, re-research minor drift and stop on
+material drift. A saved plan lets research be skipped.
 
 In a `bughunt` report, an answered `Desired solution:` block is the approved
 design; an unanswered one is empty or holds only the placeholder `// answer`.
@@ -103,7 +103,9 @@ a minimal reproduction, and states the limitation when CI evidence has to stand
 in. Temporary reproduction files go outside the working tree, or are removed by
 the research agent before it hands off; the handoff names any left. When the
 failure cannot be established, stop and report the limitation in both modes
-unless the user supplies a design.
+unless the user supplies a design: their own plan or an answered
+`Desired solution:` block. An approved `.api-design/` settles a contract, not
+an unestablished failure.
 
 ```text
 Research Handoff
@@ -135,9 +137,10 @@ or artifact when research was skipped), and repository access makes the
 smallest correct change: existing conventions, no unrelated refactors or
 speculative improvements, only the files the task needs plus directly related
 breakage, tests added or updated where needed, and the narrowest useful checks
-run. It inspects the working tree before editing and changes it only: no
-commits, pushes, branches, or history edits, and unrelated uncommitted work is
-preserved.
+run. Doc comments on a changed member are part of the change: it re-reads them
+and corrects every sentence the change falsified. It inspects the working tree
+before editing and changes it only: no commits, pushes, branches, or history
+edits, and unrelated uncommitted work is preserved.
 
 ```text
 Implementation Handoff
@@ -164,9 +167,10 @@ absent from the baseline in `git diff HEAD` plus untracked files from
 `git status`. It checks correctness and missed requirements, regressions and
 edge cases, unintended API or behavior changes, security, performance, and
 dependency implications where relevant, unnecessary complexity, whether a
-refactor reduced complexity or merely moved it, and the relevant tests. Passing
-checks are evidence, not proof. It never edits, and correct code is not
-rewritten for style; only the fix agent changes code.
+refactor reduced complexity or merely moved it, stale doc comments on changed
+members, and the relevant tests. Passing checks are evidence, not proof. It
+never edits, and correct code is not rewritten for style; only the fix agent
+changes code.
 
 ```text
 Validation
