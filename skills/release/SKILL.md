@@ -23,10 +23,10 @@ The only mutations are an approved release-metadata commit and its push
 (through the `commit` skill, and only when repository instructions define
 metadata changes), the switch to and `pull --ff-only` of the local
 `<release-branch>` that prepares it, temporary validation worktrees outside the
-repository, the file `.release-notes/<release-id>.md`, and an approved GitHub
-release. Never publish packages directly, push tags manually, overwrite an
-existing tag or release, reset, stash, clean, rebase, amend, force-push, or
-touch unrelated files.
+repository, the file `.release-notes/<release-id>.md` and its deletion after a
+verified release, and an approved GitHub release. Never publish packages
+directly, push tags manually, overwrite an existing tag or release, reset,
+stash, clean, rebase, amend, force-push, or touch unrelated files.
 
 ## Invocation
 
@@ -271,9 +271,8 @@ package sections included, and write the exact release body to
 `<dir>/.release-notes/<release-id>.md` (for example
 `.release-notes/v1.4.0.md`). If that file already exists (from an aborted run),
 show it and ask before replacing it. Create it only **after** any metadata
-commit so it cannot end up in that commit. It stays for inspection and is never
-committed automatically; if Git does not ignore it, warn that it shows in the
-working tree.
+commit so it cannot end up in that commit. It is never committed, and it stays
+only until step 14 has verified the release.
 
 ## 11. Approval
 
@@ -350,6 +349,11 @@ Confirm the tag, title, prerelease state, and URL; that the tag points at
 and that the Latest release is `<release-id>` exactly when `<release-flag>` is
 `--latest`. Report any mismatch; command output alone is not proof.
 
+Once every check passes, delete `<dir>/.release-notes/<release-id>.md`, then
+remove `<dir>/.release-notes/` when it is empty; leave any other file in it.
+When the release was not created or a check does not match, keep the file and
+name its path in the report.
+
 ## 15. Publishing automation
 
 Read the instructions and release-triggered workflows before saying what
@@ -363,7 +367,6 @@ never run publish commands locally.
 ```text
 Created 1.4.0
 Target: abc1234
-Notes: .release-notes/1.4.0.md
 GitHub: <release URL>
 
 Release workflow: Publish Packages
