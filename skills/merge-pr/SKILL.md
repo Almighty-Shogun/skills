@@ -2,11 +2,12 @@
 name: merge-pr
 description: >-
   Safely merge one GitHub pull request after checking repository state, PR
-  eligibility, CI, review status, and a fresh code review. Supports PR numbers
-  and URLs, preserves merge commits by default, supports legitimate non-default
-  base branches, and cleans up the merged branch when appropriate. --auto-merge
-  skips only the final confirmation; it never bypasses safety gates. Use only
-  when the user invokes it by name.
+  eligibility, CI, review status, and a fresh code review, approving it first
+  when the user is a requested reviewer. Supports PR numbers and URLs, preserves
+  merge commits by default, supports legitimate non-default base branches, and
+  cleans up the merged branch when appropriate. --auto-merge skips only the
+  final confirmation; it never bypasses safety gates. Use only when the user
+  invokes it by name.
 argument-hint: "[<number-or-url>] [--no-review] [--comment] [--auto-merge]"
 disable-model-invocation: true
 ---
@@ -17,17 +18,17 @@ Merge one pull request per run, then clean up its branch when safe.
 
 ## Contract
 
-Allowed: merge the selected pull request, delete its remote head branch when
-appropriate, switch to an existing local base branch and fast-forward it, and
-delete the local head branch with `git branch -d`. Never edit code, fix review
-or CI findings, post replies (`respond-pr` owns them) or a findings comment
-(`review-pr --comment`), create commits, rebase, reset, stash, amend,
-force-push (step 10's lease-guarded branch deletion is the one exception),
-squash or rebase-merge unless the user chooses it in step 7, close without
-merging, or create releases, tags, or version commits. Blockers that need code
-changes go to `respond-pr`, `fix-pr`, or `delegate-task`, then back through
-`review-pr`. If the environment blocks a Git or GitHub mutation, report it
-rather than working around it.
+Allowed: approve the selected pull request when the user is a requested reviewer
+(step 8), merge it, delete its remote head branch when appropriate, switch to an
+existing local base branch and fast-forward it, and delete the local head branch
+with `git branch -d`. Never edit code, fix review or CI findings, post replies
+(`respond-pr` owns them) or a findings comment (`review-pr --comment`), create
+commits, rebase, reset, stash, amend, force-push (step 10's lease-guarded branch
+deletion is the one exception), squash or rebase-merge unless the user chooses
+it in step 7, close without merging, or create releases, tags, or version
+commits. Blockers that need code changes go to `respond-pr`, `fix-pr`, or
+`delegate-task`, then back through `review-pr`. If the environment blocks a Git
+or GitHub mutation, report it rather than working around it.
 
 ## Invocation
 
@@ -39,11 +40,12 @@ merge-pr [<number> | <PR URL>] [--no-review] [--comment] [--auto-merge]
   never default to the current branch's pull request, since a merge cannot be
   undone. With none open, say so and stop; with more than four, print them as a
   numbered list and ask for the number.
-- `--no-review` skips the fresh `review-pr` pass, visibly.
+- `--no-review` skips the fresh `review-pr` pass, visibly. Nobody reviewed the
+  code then, so the run never approves the pull request.
 - `--comment` is forwarded to `review-pr`, which still asks before posting.
   Reject it with `--no-review`, which leaves nothing to post.
-- `--auto-merge` skips only the final merge confirmation, once every gate has
-  passed. It never means "ignore unsafe state".
+- `--auto-merge` skips only the step 7 confirmation of the merge and any
+  approval, once every gate has passed. It never means "ignore unsafe state".
 
 Read `AGENTS.md` and `CLAUDE.md`; they may set the base branch convention, merge
 method, branch deletion policy, whether review may be skipped, and extra gates.
@@ -72,12 +74,13 @@ Read the chosen one:
 gh pr view <number> --repo <slug> --json \
   number,title,state,isDraft,mergeable,mergeStateStatus,reviewDecision,author,\
 headRefName,headRepositoryOwner,headRepository,isCrossRepository,baseRefName,\
-url,headRefOid,statusCheckRollup,comments,reviews
+url,headRefOid,statusCheckRollup,comments,reviews,reviewRequests
 ```
 
 `<headRefOid>`, `<base-branch>` (`baseRefName`), and `<head-branch>`
-(`headRefName`) below come from this read. The merge target is `<base-branch>`,
-which need not be the default branch.
+(`headRefName`) below come from this read; `<user>` is
+`gh api user --jq .login`. The merge target is `<base-branch>`, which need not
+be the default branch.
 
 Local steps (2, 6, 11, and the remote branch deletion in 10) need `<dir>` to be
 a clone whose normalized `<origin-slug>` is `<slug>`. When it is not, as for a
@@ -126,6 +129,17 @@ Stop on any hard blocker:
   running, pending, or expected;
 - the state is too unknown to establish merge safety.
 
+The pull request awaits the user's approval when `reviewRequests` names `<user>`
+directly (compared case-insensitively; a team request does not count) and
+`<user>` is not the author. The missing approval then does not stop the run
+here, since step 8 gives it: neither a `REVIEW_REQUIRED` decision, nor a
+`BLOCKED` that the missing review can explain, nor `CHANGES_REQUESTED` when
+`<user>` is the only reviewer whose latest verdict in `reviews` requests
+changes; `--auto-merge` does not skip the step 7 confirmation in that last case,
+and the plan names the change request. Every other hard blocker still stops it.
+With `--no-review` these keep their normal effect; when they stop the run, say
+that the flag rules out the approval.
+
 Interpret `mergeStateStatus`: `DIRTY` is a conflict; `BLOCKED` is a protection,
 review, or check requirement to inspect; `UNSTABLE` needs its cause found
 before proceeding; `BEHIND` is a hard blocker, since `gh pr merge` refuses a
@@ -146,8 +160,8 @@ reported still shows in `mergeStateStatus`. Exit 1 with `no checks reported`
 means nothing ran; treat it like the empty rollup. Exit 1 from an API error is
 a command failure, not data. A failing or pending non-required check is not a
 hard blocker, but name it in the proposal and the report (`Checks: 1 failing,
-not required: coverage`); `--auto-merge` does not skip approval while one
-fails.
+not required: coverage`); `--auto-merge` does not skip the step 7 confirmation
+while one fails.
 
 ## 4. Review feedback
 
@@ -180,9 +194,11 @@ supplied. If the harness cannot invoke one skill from another, read
 `../review-pr/SKILL.md` and follow it inline; if neither works, stop and say
 so, since only `--no-review` merges without it. Proceed only when it reports
 **no blocking findings**, or when its only blocking findings are non-required
-checks that step 3 already named, which the step 7 approval covers; otherwise
-stop and report them. With `--no-review`, show `review: skipped by --no-review`
-so an unreviewed merge never looks reviewed.
+checks that step 3 already named, which the step 7 confirmation covers;
+otherwise stop and report them. Only a report of **no blocking findings** lets
+step 8 approve; without it, a missing approval that blocks the merge stops the
+run. With `--no-review`, show `review: skipped by --no-review` so an unreviewed
+merge never looks reviewed.
 
 ## 6. Base relationship
 
@@ -219,13 +235,12 @@ adds the pull request to the base's merge queue instead of merging it: show
 `Method: merge queue`.
 
 Delete the remote head branch only for a same-repository branch
-(`isCrossRepository` false) whose `author.login` is the user (`gh api user
---jq .login`), that is not protected (`gh api
-repos/<slug>/branches/<head-branch> --jq .protected` is false), and that is
-neither long-lived nor kept by the instructions. Keep fork branches, protected
-or long-lived branches, and uncertain ownership, and say why. When
-`deleteBranchOnMerge` is true, GitHub may delete the head at merge time
-whatever this skill decides; warn when that hits a branch to keep.
+(`isCrossRepository` false) whose `author.login` is `<user>`, that is not
+protected (`gh api repos/<slug>/branches/<head-branch> --jq .protected` is
+false), and that is neither long-lived nor kept by the instructions. Keep fork
+branches, protected or long-lived branches, and uncertain ownership, and say
+why. When `deleteBranchOnMerge` is true, GitHub may delete the head at merge
+time whatever this skill decides; warn when that hits a branch to keep.
 
 ```text
 Merging #42 <title>
@@ -239,15 +254,36 @@ Review: no blocking findings
 After merge: delete remote feat/cache (yours, unprotected)
 ```
 
-Include any unresolved material feedback. Without `--auto-merge`, ask for
-approval; with it, still show the plan.
+Include any unresolved material feedback. When step 8 will approve, add
+`Approve as: <user> (requested reviewer)` below `Review:`; one yes covers the
+approval and the merge. Show the plan as text in the reply. Without
+`--auto-merge`, or when step 3 still requires confirmation, ask for it in plain
+text, never inside a question dialog.
 
-## 8. Re-check immediately before merging
+## 8. Re-check and approve immediately before merging
 
-Approval goes stale. Fetch the pull request again and compare state, draft
-status, head SHA (`headRefOid`), mergeability, `mergeStateStatus`, review
-decision, required checks, and base branch. If the head SHA or any material
-state changed since the review or approval, stop and show the new state.
+The confirmation goes stale. Fetch the pull request again and compare state,
+draft status, head SHA (`headRefOid`), mergeability, `mergeStateStatus`, review
+decision, required checks, base branch, and whether it awaits the user's
+approval. If the head SHA or any material state changed since the review or the
+confirmation, stop and show the new state.
+
+When it awaits the user's approval and step 5 allows one, approve the reviewed
+commit:
+
+```bash
+gh api repos/<slug>/pulls/<number>/reviews \
+  -f event=APPROVE -f commit_id=<headRefOid>
+```
+
+If that fails, stop and report it. Otherwise read the pull request again: the
+review decision, reviews, review requests, and `mergeStateStatus` may have
+changed through the approval, and everything else must still match. GitHub may
+not have recomputed yet, so treat a `mergeStateStatus` still at `BLOCKED` like
+`UNKNOWN` in step 3: wait and read once more. If a hard blocker remains, such as
+another required reviewer, or anything else changed, stop and report `Approved
+#42, not merged` with the reason. Never dismiss or undo the approval, and name
+it in every report from here on.
 
 ## 9. Merge
 
@@ -330,7 +366,8 @@ from "PR merge failed", and name the paths or reason.
 
 Check `git status --short --branch` and `git branch`, then report each part
 separately. When step 1 skipped the local steps, report the local lines as
-skipped instead, since this checkout is not the pull request's repository:
+skipped instead, since this checkout is not the pull request's repository. When
+step 8 approved, add `Approval: given as <user>` below `Review:`:
 
 ```text
 Merged #42: Feature: Add cache support

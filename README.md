@@ -30,7 +30,7 @@ Twenty-one skills, grouped by what they are for.
 | [**review-pr**](skills/review-pr/SKILL.md) | `/review-pr [<number-or-url>] [--comment] [--no-build]` | Reviews a pull request for bugs and drift from the repository's own instructions, and reports findings without changing anything, except a PR comment with `--comment` after your approval. |
 | [**respond-pr**](skills/respond-pr/SKILL.md) | `/respond-pr [<number-or-url>]` | Surfaces unresolved reviewer feedback, lets you choose what to address, and answers it. |
 | [**fix-pr**](skills/fix-pr/SKILL.md) | `/fix-pr [<number-or-url>]` | Diagnoses failing GitHub Actions checks, groups them by root cause, and fixes them. |
-| [**merge-pr**](skills/merge-pr/SKILL.md) | `/merge-pr [<number-or-url>] [--no-review] [--comment] [--auto-merge]` | Merges one pull request after checking state, CI and review, then cleans up the branch. |
+| [**merge-pr**](skills/merge-pr/SKILL.md) | `/merge-pr [<number-or-url>] [--no-review] [--comment] [--auto-merge]` | Merges one pull request after checking state, CI and review, approving it first when you are a requested reviewer, then cleans up the branch. |
 | [**release**](skills/release/SKILL.md) | `/release [project] <major\|minor\|patch [beta]\|stable\|version>` | Cuts one GitHub release from a bump keyword or an explicit version, and lets CI publish. |
 | [**release-notes**](skills/release-notes/SKILL.md) | `/release-notes [project] [base-ref \| --redo <tag>] [--head <sha> --tag <id> [--prerelease]] [--file]` | Generates evidence-based release notes from a diff, in the standard emoji house format. |
 
