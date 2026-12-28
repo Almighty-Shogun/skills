@@ -58,10 +58,10 @@ checkout is not the PR head. Switch to it, or continue without local runs or
 edits?**, and run the head check again before any edit; never run
 `gh pr checkout` automatically.
 
-Record the paths `git status` lists. With uncommitted changes the tree is not
-the PR head for reproduction, so reproduce nothing locally; an approved fix may
-still be applied, and validation then leaves those paths' pre-existing changes
-out of the diff it checks.
+Record the paths `git status` lists and the diff of each. With uncommitted
+changes the tree is not the PR head for reproduction, so reproduce nothing
+locally; an approved fix may still be applied, and validation then leaves those
+paths' pre-existing changes out of the diff it checks.
 
 ## Failing checks
 
@@ -181,9 +181,10 @@ one targeted fix and another validation; avoid open-ended repair loops.
 ## Report
 
 Local fixes trigger no new CI run until they are committed and pushed, so say
-the changes are ready for `commit --dir <dir> <changed paths>` and never
-promise green CI before a post-fix run confirms it. A run triggered
-independently may be inspected.
+the changes are ready for `commit --dir <dir> <changed paths>`, naming any
+recorded pre-existing changes in those paths as the user's work, which `commit`
+leaves unstaged. Never promise green CI before a post-fix run confirms it. A run
+triggered independently may be inspected.
 
 ```text
 Root causes found: 2

@@ -126,12 +126,12 @@ items without repeating research.
 
 ## Implementation
 
-Before implementation, record the baseline: `git status --porcelain` for the
-changes that already exist, and which relevant checks already fail, run by the
-implementation agent before it edits. Pre-existing changes are untouchable and
-pre-existing failures are out of scope for every later agent unless the task
-targets them. Outside a Git repository, the Implementation Handoff's Changed
-list is the only record of the diff.
+Before implementation, record the baseline: `git status --porcelain` and the
+diff of each path it lists, for the changes that already exist, and which
+relevant checks already fail, run by the implementation agent before it edits.
+Pre-existing changes are untouchable and pre-existing failures are out of scope
+for every later agent unless the task targets them. Outside a Git repository,
+the Implementation Handoff's Changed list is the only record of the diff.
 
 A fresh agent with the Task Contract, the approved handoff (or the user's plan
 or artifact when research was skipped), and repository access makes the
