@@ -205,7 +205,17 @@ commits ahead of the base, stop: there is nothing to open.
 
 ## 5. Write the title and body
 
-Repository style and templates take precedence. Otherwise:
+Repository style and templates take precedence. For the body, the structure and
+level of detail of recently merged pull requests of the same kind come next, so
+read a few before writing, with `<prefix>` such as `feat/`:
+
+```bash
+gh pr list --repo <repo-slug> --state merged --limit 5 \
+    --search "head:<prefix>" --json number,title,body
+```
+
+When that lists none, look for the same kind among the latest merged ones
+without `--search`. With none of that kind either, or for what those leave open:
 
 - Title: `<Kind>: <short human summary>`, mapping `fix/` → `Bugfix`,
   `feat/` → `Feature`, `improvement/` → `Improvement`, `chore/` → `Chore`,
@@ -213,7 +223,7 @@ Repository style and templates take precedence. Otherwise:
   take the kind from that file, or ask. No Conventional Commit prefixes. If the
   full diff clearly contradicts the branch prefix, flag the mismatch and ask;
   never rename a pushed branch automatically.
-- Body: two or three short paragraphs. The first starts with `This PR
+- Default body: two or three short paragraphs. The first starts with `This PR
   resolves`, `This PR adds`, `This PR updates`, or `This PR improves`. For a
   bugfix, the second describes the old behavior with `Before this, ...` and the
   new with `This now ...`. The last covers a related change or compatibility
@@ -221,12 +231,15 @@ Repository style and templates take precedence. Otherwise:
 - No validation commands or results (report those in your response), no
   headings, checklists, or test sections unless asked, and no remarks about the
   pull request being scoped or focused.
+- Whatever shape the body follows, put every package name, type, member, path,
+  and file name in it in backticks.
 
 Write the body to `<scratchpad>/<repo-name>-pr-<branch-slug>.md`, where
 `<branch-slug>` is `<branch>` with each `/` replaced by `-`. Show the target
 repository (`<repo-slug>`), base, head, commits, files, title, exact body, and
 any reviewers, labels, or draft state an instruction file sets, without the
-shell command, and ask:
+shell command. Show the body as normal rendered text or a block quote, never in
+a code block, and ask:
 
 ```text
 Do you want me to create this PR?
