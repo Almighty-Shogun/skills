@@ -106,11 +106,11 @@ affects the design: reuse an existing `.research/` file whose version still
 applies, else use `source-research` for anything substantial. Use sub-agents
 only for genuinely independent boundaries, such as a component's props and an
 unrelated package interface, each started with an explicit model and effort
-level that fits its task: higher for boundaries that need deep tracing or carry
-compatibility risk, lower for simple single-surface designs. Each hands off
-its proposed contract, decisions, and open questions, and writes no file; the
-parent reconciles shared semantics (errors, retries, pagination, auth) and
-alone writes the artifact.
+level: `medium` whenever it is enough, `high` only for a boundary that proves
+harder, such as subtle compatibility risk, and lower for simple single-surface
+designs. Each hands off its proposed contract, decisions, and open questions,
+and writes no file; the parent reconciles shared semantics (errors, retries,
+pagination, auth) and alone writes the artifact.
 
 ## Artifact
 

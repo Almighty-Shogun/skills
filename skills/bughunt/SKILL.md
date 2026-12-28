@@ -73,10 +73,11 @@ run the others one after another. Predict this from the candidate: a proof that
 needs only reading code or commands that write outside the repository counts;
 one that needs a temporary test, fixture, or instrumentation in the repository,
 or a build or test run that writes there, runs alone. When unsure, run it
-alone. Start each with an explicit model and effort level that fits its task:
-highest for verification, lower for simple read-only research. When sub-agents
-cannot be started, verify inline, settle every verdict before writing any fix
-options, and say in the summary that verification was not independent.
+alone. Start each with an explicit model and effort level: `medium` whenever it
+is enough, `high` only for work that proves harder, such as an unclear root
+cause or a subtle cross-file change, and lower for simple read-only work. When
+sub-agents cannot be started, verify inline, settle every verdict before writing
+any fix options, and say in the summary that verification was not independent.
 
 The agent establishes three things: that the behavior happens, that it violates
 a cited expectation, and that nobody intended it.

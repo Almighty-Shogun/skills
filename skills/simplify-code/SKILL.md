@@ -92,8 +92,9 @@ another unless their file sets are disjoint. Each records its edits as a patch
 against the files as it found them. A single small area may be simplified
 directly, without a sub-agent, still recording its edits as a patch; the
 validation below stays independent. Start each sub-agent with an explicit model
-and effort level that fits its task: highest for implementation, fixes, and
-validation, lower for simple read-only research. Each implementer hands off:
+and effort level: `medium` whenever it is enough, `high` only for work that
+proves harder, such as an unclear root cause or a subtle cross-file change, and
+lower for simple read-only work. Each implementer hands off:
 
 ```text
 Area:

@@ -141,8 +141,9 @@ stay within the selected scope, follow conventions, avoid unrelated refactors,
 and keep public contracts unless the request explicitly changes them. The
 sub-agents share the working tree, so run them one after another unless their
 file sets are disjoint. Start each sub-agent with an explicit model and effort
-level that fits its task: highest for implementation, fix, and validation,
-lower for simple read-only research.
+level: `medium` whenever it is enough, `high` only for work that proves harder,
+such as an unclear root cause or a subtle cross-file change, and lower for
+simple read-only work.
 
 ```text
 Status: Applied | Not applied | Already addressed

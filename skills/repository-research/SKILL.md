@@ -39,8 +39,9 @@ investigation, hand it to a fresh research agent with repository access so
 exploration stays out of the parent context; a question answerable from one
 obvious place can be answered directly. Use several agents only for genuinely
 independent questions, and merge their results into one answer. Start each
-agent with an explicit model and effort level that fits its task: lower for
-simple read-only research, higher for tracing a defect to its root cause.
+agent with an explicit model and effort level: `medium` whenever it is enough,
+`high` only for work that proves harder, such as an unclear root cause or a
+subtle cross-file change, and lower for simple read-only work.
 
 Inspect only the files, symbols, tests, configuration, docs, history, and call
 paths the question needs, trace far enough to support each conclusion, and stop

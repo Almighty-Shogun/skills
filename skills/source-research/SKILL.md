@@ -43,10 +43,11 @@ language ("only Microsoft sources"); there are no scope flags.
 
 Run the research in an isolated sub-agent: it may read a lot, but its handoff
 stays compact. Start it with an explicit model and effort level that fits the
-mode: lower for `--quick`, higher for `--deep`. Give it the target report path,
-the existing-file rule under Report, and the Boundaries. Where a sub-agent
-cannot be started, such as inside another sub-agent, research inline with the
-same handoff and say so.
+mode: lower for `--quick`, `medium` for `--deep`, and `high` only when the
+question proves harder, such as sources that conflict subtly. Give it the target
+report path, the existing-file rule under Report, and the Boundaries. Where a
+sub-agent cannot be started, such as inside another sub-agent, research inline
+with the same handoff and say so.
 
 ```text
 Conclusion: <concise answer>

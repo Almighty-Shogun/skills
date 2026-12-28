@@ -395,10 +395,12 @@ pass's conclusions, and prefer fresh verifier sub-agents for that reason. Split
 large targets by project or directory across isolated sub-agents, giving each
 only this standard and its scope. A verifier may read any file needed to check
 a claim but reports only on its target. Start each with an explicit model and
-effort level that fits its task: highest for verification and fixes.
-Spot-check their actionable findings: downgrade a claim finding without
-evidence to `UNCHECKED`, and re-check or drop a completeness or brevity finding
-without evidence. Never describe a partial pass as complete.
+effort level: `medium` whenever it is enough, `high` only for work that proves
+harder, such as an unclear root cause or a subtle cross-file change, and lower
+for simple read-only work. Spot-check their actionable findings: downgrade a
+claim finding without evidence to `UNCHECKED`, and re-check or drop a
+completeness or brevity finding without evidence. Never describe a partial pass
+as complete.
 
 ### Dimensions
 

@@ -71,8 +71,9 @@ coupling, and demonstrated friction, not pattern preference.
 Use reconnaissance to find distinct structural areas, then give each
 independent area its own sub-agent with only the context it needs; a single
 small area may be reviewed directly. Start each with an explicit model and
-effort level that fits its task: higher for areas needing deep tracing, lower
-for shallow ones. Each hands off:
+effort level: `medium` whenever it is enough, `high` only for an area that
+proves harder, such as subtle coupling across many modules, and lower for
+shallow ones. Each hands off:
 
 ```text
 Area:

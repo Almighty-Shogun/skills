@@ -106,9 +106,10 @@ evidence and say so. A red workflow alone does not establish a cause.
 Diagnosis sub-agents that run local commands share the working tree and its
 outputs, caches, and ports, so run them one at a time.
 
-Start each sub-agent in this skill with an explicit model and the highest
-effort level: diagnosis reproduces failures and decides the cause, so it gets
-the highest effort, like implementation, fix, and validation.
+Start each sub-agent in this skill with an explicit model and effort level:
+`medium` whenever it is enough, `high` only for work that proves harder, such as
+an unclear root cause or a subtle cross-file change, and lower for simple
+read-only work.
 
 ```text
 Check(s): <affected checks>

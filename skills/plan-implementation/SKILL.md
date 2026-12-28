@@ -38,8 +38,9 @@ requirements, Acceptance criteria when supplied, and Non-goals when they prevent
 scope creep. For a plan that needs real exploration, hand that contract to a
 fresh planning agent with repository access, so its exploration stays out of the
 parent context; a small, well-located change can be planned directly. Start the
-agent with an explicit model and effort level that fits its task: lower for a
-simple read-only plan, higher for one that settles design or a root cause.
+agent with an explicit model and effort level: `medium` whenever it is enough,
+`high` only for work that proves harder, such as an unclear root cause or a
+subtle cross-file change, and lower for simple read-only work.
 
 The planner inspects the relevant code, tests, configuration, and conventions;
 picks the smallest correct implementation that reuses existing patterns;

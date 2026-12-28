@@ -28,8 +28,9 @@ or `CLAUDE.md`. When nothing states the intent, infer it from the diff and
 commit messages, label it inferred, and skip missed-requirement findings.
 Leave out implementation reasoning and self-assessment unless a needed fact
 cannot be recovered from the repository. Start each agent with an explicit model
-and effort level that fits its task: highest for validation and fixes, lower for
-simple read-only research. When a fresh agent cannot be started, validate
+and effort level: `medium` whenever it is enough, `high` only for work that
+proves harder, such as an unclear root cause or a subtle cross-file change, and
+lower for simple read-only work. When a fresh agent cannot be started, validate
 inline and say that the result is not independent.
 
 ## Scope
