@@ -19,9 +19,10 @@ prerequisite; CI failures belong to `fix-pr`.
 
 Selected feedback may change the working tree without further approval. Every
 GitHub mutation (a thread reply, a PR-level reply, resolving a thread) needs
-explicit approval of the exact text. Commits and pushes go through the `commit`
-skill; this skill never commits, pushes, amends, rebases, or creates or deletes
-branches.
+explicit approval of the exact text. Show what needs approval as text in the
+reply and ask in plain text, never inside a question dialog. Commits and pushes
+go through the `commit` skill; this skill never commits, pushes, amends,
+rebases, or creates or deletes branches.
 
 Protect unrelated uncommitted work: before the first edit, record
 `git -C <dir> status --short` and the diff of each path it lists, and ask before

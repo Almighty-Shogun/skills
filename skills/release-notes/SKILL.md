@@ -212,8 +212,9 @@ is the same requested output.
 
 ## `--redo` on GitHub
 
-Fetch the current notes, generate the full replacement, show both, and ask.
-Approval to generate is not approval to edit. Only then run
+Fetch the current notes, generate the full replacement, show both as text in the
+reply, and ask in plain text, never inside a question dialog. Approval to
+generate is not approval to edit. Only then run
 `gh release edit <tag> --repo <slug> --notes-file <temporary-file>`, with
 `<temporary-file>` in the scratchpad or temp directory, never in the working
 tree, and removed after a successful update. The edit changes only that

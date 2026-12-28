@@ -131,8 +131,9 @@ resolve it safely.
 
 ## Approval
 
-Before changing anything, show the diagnosis and proposed fix, however
-confident it is, and wait for explicit approval:
+Before changing anything, show the diagnosis and proposed fix as text in the
+reply, however confident it is, ask in plain text, never inside a question
+dialog, and wait for explicit approval:
 
 ```text
 Check: test / Linux

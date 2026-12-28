@@ -45,7 +45,9 @@ extra tokens instead of ignoring them.
 Read `AGENTS.md`, `CLAUDE.md`, and release-specific instructions. They may
 define the release unit, release branch, whether prereleases are allowed,
 metadata markers, the metadata commit message, validation commands, and the
-publishing workflow. Ask when they conflict materially.
+publishing workflow. Ask when they conflict materially. Show what needs approval
+as text in the reply, with the exact release notes as rendered Markdown, and ask
+in plain text, never inside a question dialog.
 
 ## 1. Resolve one repository and release unit
 

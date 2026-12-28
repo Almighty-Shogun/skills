@@ -106,8 +106,9 @@ With `--review`:
    and decide: change it, create a new skill, or drop the signals because they
    were one-off, are already fixed, conflict with what the skill is for, or
    concern a skill not maintained here.
-3. Propose the plan and wait for approval. A change that is too vague to act on
-   is reported as such, not guessed at.
+3. Propose the plan and wait for approval. Show what needs approval as text in
+   the reply and ask in plain text, never inside a question dialog. A change
+   that is too vague to act on is reported as such, not guessed at.
 4. Apply only the approved changes, in the style of the existing skills, and
    nothing beyond what the signals support. Edit and create skills in their
    source repository, never in an installed copy: install directories such as

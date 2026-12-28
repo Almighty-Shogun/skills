@@ -29,7 +29,8 @@ implementation reasoning as possible, and report the reduced independence.
 - `--interactive`: research, show the plan, wait for approval, then implement
   and validate. When research is skipped, a user-supplied plan or approved
   artifact counts as approval; otherwise show the Task Contract plus the
-  intended files and wait.
+  intended files and wait. Show what needs approval as text in the reply and ask
+  in plain text, never inside a question dialog.
 - `--autonomous`: research, implement, and validate without pausing, unless a
   material decision needs the user.
 - Both flags: ask which one.

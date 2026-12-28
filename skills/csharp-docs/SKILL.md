@@ -496,11 +496,13 @@ invent marginal findings.
 
 Without `--fix`, stop after the report. With it, show each proposed
 replacement or deletion before writing; the user approves per finding or all at
-once. Apply only the approved corrections: re-read the code first, treat every
-replacement sentence as a new claim, delete stale or unverifiable text when no
-honest replacement exists, and follow the authoring standard. Fix `UNINTENDED`
-and `JUSTIFICATION` by deleting the sentence; keep the defect in the report. A
-finding documentation alone cannot fix stays a finding.
+once. Show what needs approval as text in the reply and ask in plain text, never
+inside a question dialog. Apply only the approved corrections: re-read the code
+first, treat every replacement sentence as a new claim, delete stale or
+unverifiable text when no honest replacement exists, and follow the authoring
+standard. Fix `UNINTENDED` and `JUSTIFICATION` by deleting the sentence; keep
+the defect in the report. A finding documentation alone cannot fix stays a
+finding.
 
 Then rebuild and have a fresh verifier check the corrected scope once. Report
 its findings in the same form; new findings need approval before they are

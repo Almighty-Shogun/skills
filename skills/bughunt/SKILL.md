@@ -249,9 +249,11 @@ Labels:
 <existing labels, if any>
 ```
 
-The user may approve all, approve individually, edit, or skip. Post exactly the
-approved text; regenerate it only when an edit is requested. Creation is always
-approval-gated, and verification agents never create issues.
+Show what needs approval as text in the reply and ask in plain text, never
+inside a question dialog. The user may approve all, approve individually, edit,
+or skip. Post exactly the approved text; regenerate it only when an edit is
+requested. Creation is always approval-gated, and verification agents never
+create issues.
 
 A verified security vulnerability is never drafted as a public issue. Flag it,
 propose a private vulnerability report or security advisory instead, and

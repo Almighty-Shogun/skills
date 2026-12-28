@@ -173,7 +173,9 @@ code edits it requires. Do not ask to proceed before normal source changes.
 Ask first only when a material requirement is unresolved, several materially
 different behaviors are possible, a dependency must be added or changed,
 consequential configuration must be changed, or a database schema change would
-follow, such as anything touching `AuthDbContext<TUser>` or its entities.
+follow, such as anything touching `AuthDbContext<TUser>` or its entities. Show
+what needs approval as text in the reply and ask in plain text, never inside a
+question dialog.
 
 ## Missing dependencies
 
