@@ -4,10 +4,10 @@ description: >-
   Cut one GitHub release from a bump keyword or an explicit version. Explicit
   versions are literal release identifiers: 1.2.3 creates title/tag 1.2.3 and
   v1.2.3 creates title/tag v1.2.3. Validates the exact release tree, commits
-  and pushes configured release metadata after approval, generates persistent
-  release notes under .release-notes/, requires approval before release
-  creation, and leaves artifact publishing to repository automation. Use only
-  when the user invokes it by name.
+  and pushes configured release metadata after approval, generates release notes
+  under .release-notes/, requires approval before release creation, and leaves
+  artifact publishing to repository automation. Use only when the user invokes
+  it by name.
 argument-hint: "[project] <major|minor|patch [beta]|stable|version>"
 disable-model-invocation: true
 ---
