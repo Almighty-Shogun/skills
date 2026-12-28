@@ -57,9 +57,9 @@ there.
 Distill the request into Goal, Scope, Constraints, Acceptance criteria, and
 Non-goals when they prevent scope creep. Each agent gets this contract plus the
 minimum phase handoff, and inspects files, tests, git state, and build output
-itself. Prefer paths and symbols over pasted source. Handoffs are the shortest
-text the next phase can act on without re-reading what the previous phase
-read.
+itself. Prefer paths and symbols over pasted source, but pass on a plan's own
+code in full, or the path of the saved plan. Handoffs are the shortest text the
+next phase can act on without re-reading what the previous phase read.
 
 Start each phase agent with an explicit model and effort level: `medium`
 whenever it is enough, `high` only for work that proves harder, such as an

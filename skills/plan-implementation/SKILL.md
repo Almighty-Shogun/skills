@@ -37,7 +37,8 @@ Reduce the request to a Task Contract: Goal, Scope, Constraints, Known
 requirements, Acceptance criteria when supplied, and Non-goals when they prevent
 scope creep. For a plan that needs real exploration, hand that contract to a
 fresh planning agent with repository access, so its exploration stays out of the
-parent context; a small, well-located change can be planned directly. Start the
+parent context; a small, well-located change can be planned directly. Give the
+agent the rules under Output and under Persistence and boundaries. Start the
 agent with an explicit model and effort level: `medium` whenever it is enough,
 `high` only for work that proves harder, such as an unclear root cause or a
 subtle cross-file change, and lower for simple read-only work.
@@ -87,6 +88,7 @@ Root cause
 
 Changes
 1. <file/symbol> — <specific change and why>
+   <its code: a new type or file in full, a changed member as code>
 2. ...
 
 Tests / validation
@@ -102,29 +104,33 @@ Open decisions
 - <only decisions that need user input>
 ```
 
-Drop sections a small task does not need. The plan is specific enough that a
-fresh implementation agent can execute it without repeating broad research:
-exact paths and symbols (a line number such as `src/Foo.cs line 42 —
-FooService.ExecuteAsync` is a navigation hint; path and symbol must suffice if
-lines move), concrete behavior changes, the abstractions to reuse, acceptance
-criteria, and narrow validation commands. No full implementations, large
-excerpts, investigation history, speculative refactors, or vague steps such as
-"update the service"; pseudocode only to disambiguate behavior.
+Drop sections a small task does not need. The plan contains the real code of
+every change, each under its file and symbol: new types and files in full,
+changed members as code. It is specific enough that a fresh implementation agent
+can execute it without repeating broad research: exact paths and symbols (a line
+number such as `src/Foo.cs line 42 — FooService.ExecuteAsync` is a navigation
+hint; path and symbol must suffice if lines move), concrete behavior changes,
+the abstractions to reuse, acceptance criteria, and narrow validation commands.
+No large excerpts of unchanged code, investigation history, speculative
+refactors, or vague steps such as "update the service".
 
 ## Persistence and boundaries
 
 With `--save`, update an existing plan for the same topic rather than
 duplicating it, and never overwrite an unrelated one; persist the plan, not the
-investigation. A saved plan with Open decisions carries `Status: Draft` under
-its title; a later `--save` that resolves them all removes that line. The plan
-is a working note, committed only when the user asks. That file and any
-`.research/<topic>.md` from `source-research` are the only lasting writes:
-leave source, tests, configuration, and Git state alone. Before reproducing a
-failure, record `git status --porcelain` and copy the files it lists to a
-scratch directory outside the repository. Prefer commands that do not rewrite
-tracked files (no snapshot updates, no formatters). Afterwards revert only the
-run's own hunks or restore those files from the copy; never use checkout,
-restore, stash, or reset on a file with pre-existing changes. The agent that
-creates temporary instrumentation or a harness removes it before handing off
-and reports anything left; remove only what this run created. The plan is for
-review or later execution, never implemented automatically.
+investigation. Write it straight to that file, with no draft in another folder.
+A saved plan with Open decisions carries `Status: Draft` under its title; a
+later `--save` that resolves them all removes that line. The plan is a working
+note, committed only when the user asks. That file and any
+`.research/<topic>.md` from `source-research` are the only lasting writes: leave
+source, tests, configuration, and Git state alone. Write no spike or scratch
+code unless the user asks; the one exception is reproducing a bug's failure, as
+follows. Before reproducing a failure, record `git status --porcelain` and copy
+the files it lists to a scratch directory outside the repository. Prefer
+commands that do not rewrite tracked files (no snapshot updates, no formatters).
+Afterwards revert only the run's own hunks or restore those files from the copy;
+never use checkout, restore, stash, or reset on a file with pre-existing
+changes. The agent that creates temporary instrumentation or a harness removes
+it before handing off and reports anything left; remove only what this run
+created. The plan is for review or later execution, never implemented
+automatically.
