@@ -188,11 +188,13 @@ For each group in turn:
    such as intentional Markdown hard breaks or CRLF line ends, and ask. Only
    `--check` sees the index alone: tests, builds, and typechecks run on the
    working tree, so they also see the unstaged changes of later groups; say so
-   in the report when that matters. Passing checks do not excuse an obviously
-   wrong diff. If a required check fails, do not commit; stop at that group,
-   leave later groups uncommitted, never push the partial set, report it with
-   the group left staged, and change code only when the user asked this
-   workflow to fix it. Report checks that were skipped or impractical.
+   in the report when that matters. For the same reason, a check that already
+   ran in this run is not repeated for a later group while the working tree is
+   unchanged; its result stands. Passing checks do not excuse an obviously wrong
+   diff. If a required check fails, do not commit; stop at that group, leave
+   later groups uncommitted, never push the partial set, report it with the
+   group left staged, and change code only when the user asked this workflow to
+   fix it. Report checks that were skipped or impractical.
 3. Run `git diff --cached --name-only` without a path filter; if it lists a
    file outside the group, stop and ask. Then `git commit -m "<message>"`; if
    it fails (a hook rejection, a signing failure), stop as for a failed check:
